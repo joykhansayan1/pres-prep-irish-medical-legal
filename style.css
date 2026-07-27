@@ -1,0 +1,185 @@
+/* PRES Prep: Irish Medical — legal and marketing site
+   Single stylesheet, no external fonts, no trackers, no cookies. */
+
+:root {
+  --brand: #0A6E63;
+  --brand-deep: #054A42;
+  --accent: #6E5200;
+  --ink: #12201e;
+  --ink-soft: #4a5b58;
+  --line: #dde7e4;
+  --bg: #ffffff;
+  --bg-soft: #f4faf8;
+  --ok: #1B7A46;
+  --warn: #8A5A00;
+  --radius: 14px;
+  --max: 780px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand: #57D2C2;
+    --brand-deep: #37B8A6;
+    --accent: #E8C65A;
+    --ink: #eaf3f1;
+    --ink-soft: #a7bab6;
+    --line: #27403c;
+    --bg: #0c1614;
+    --bg-soft: #12211e;
+    --ok: #53D48D;
+    --warn: #FFC864;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+}
+
+a { color: var(--brand); }
+a:hover { color: var(--brand-deep); }
+
+header.site {
+  background: linear-gradient(160deg, var(--brand) 0%, var(--brand-deep) 100%);
+  color: #fff;
+  padding: 40px 20px 34px;
+}
+
+@media (prefers-color-scheme: dark) {
+  header.site { color: #04211E; }
+}
+
+header.site .wrap { max-width: var(--max); margin: 0 auto; }
+
+header.site h1 {
+  margin: 0 0 6px;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+header.site p { margin: 0; opacity: 0.94; font-size: 17px; }
+
+nav.site {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav.site .wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+nav.site a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+main { max-width: var(--max); margin: 0 auto; padding: 28px 20px 72px; }
+
+h2 {
+  font-size: 22px;
+  margin: 34px 0 10px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+h3 { font-size: 18px; margin: 24px 0 8px; }
+
+p, li { color: var(--ink); }
+
+ul, ol { padding-left: 22px; }
+
+li { margin: 6px 0; }
+
+.lead { font-size: 18px; color: var(--ink-soft); }
+
+.updated {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+
+.card {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 20px 0;
+}
+
+.card.warn {
+  border-color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 10%, var(--bg));
+}
+
+.card h3 { margin-top: 0; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 16px;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th { color: var(--ink-soft); font-weight: 700; }
+
+.table-scroll { overflow-x: auto; }
+
+.pill {
+  display: inline-block;
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--brand);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+footer.site {
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: 26px 20px 44px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+footer.site .wrap { max-width: var(--max); margin: 0 auto; }
+
+footer.site a { color: var(--brand); }
+
+.small { font-size: 14px; color: var(--ink-soft); }
+
+@media (max-width: 520px) {
+  header.site h1 { font-size: 25px; }
+  body { font-size: 16px; }
+}
